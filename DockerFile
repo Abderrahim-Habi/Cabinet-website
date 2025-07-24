@@ -1,0 +1,27 @@
+FROM php:8.2-fpm-alpine
+
+# Install system dependencies and PHP extensions
+RUN apk add --no-cache \
+    bash \
+    git \
+    unzip \
+    libzip-dev \
+    icu-dev \
+    postgresql-dev \
+    oniguruma-dev \
+    && docker-php-ext-install intl zip pdo pdo_pgsql
+
+# Install Composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/symfony
+
+COPY . .
+
+RUN composer install
+
+RUN chown -R www-data:www-data var
+
+EXPOSE 9000
+
+CMD ["php-fpm"]
