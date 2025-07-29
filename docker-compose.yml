@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_USER: symfony
       POSTGRES_PASSWORD: root
-      POSTGRES_DB: aimaf
+      POSTGRES_DB: cabinet
     volumes:
       - cabinet_db_data:/var/lib/postgresql/data:rw
     healthcheck:

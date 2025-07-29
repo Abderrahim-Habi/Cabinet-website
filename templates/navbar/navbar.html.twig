@@ -1,0 +1,206 @@
+<div class="w-full sticky top-0 z-50">
+  {# Top Bar #}
+  <div class="bg-slate-800 text-white py-2 px-2 sm:px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm gap-2 sm:gap-0">
+      <!-- Social Links -->
+      <div class="flex items-center space-x-3 order-2 sm:order-1">
+        <a href="#" class="hover:text-blue-400 transition-colors" aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="#" class="hover:text-blue-400 transition-colors" aria-label="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="#" class="hover:text-blue-400 transition-colors" aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+      </div>
+      
+      <!-- Contact Info -->
+      <div class="flex flex-col sm:flex-row items-center space-y-1 sm:space-y-0 sm:space-x-4 lg:space-x-6 order-1 sm:order-2">
+        <div class="flex items-center space-x-1 sm:space-x-2">
+          <i class="fa-regular fa-clock text-white text-xs sm:text-sm"></i>
+          <span class="whitespace-nowrap">Lun - Ven: 09:00 - 15:00</span>
+        </div>
+        <div class="flex items-center space-x-1 sm:space-x-2">
+          <i class="fa-solid fa-phone text-white text-xs sm:text-sm"></i>
+          <span class="whitespace-nowrap">Emergency: +1-555-122</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {# Main Nav #}
+  <nav class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4">
+      <div class="flex justify-between items-center h-14 sm:h-16">
+        {# Logo #}
+        <a href="{{ path('app_home') }}" class="flex items-center space-x-2 flex-shrink-0">
+          <div class="w-7 h-7 sm:w-8 sm:h-8 bg-blue-600 rounded-full flex items-center justify-center text-white">
+            <i class="fas fa-heartbeat text-xs sm:text-sm"></i>
+          </div>
+        </a>
+
+        {# Desktop Menu #}
+        <div class="hidden lg:flex items-center space-x-6 xl:space-x-8">
+          {% set current = app.request.getRequestUri %}
+          <a href="/about" class="{{ current == '/about' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600' }} font-medium transition-colors">About</a>
+
+          {# <div class="relative group">
+            <button class="flex items-center space-x-1 font-medium {{ current starts with '/services' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600' }} transition-colors">
+              <span>Services</span>
+              <i class="fas fa-chevron-down text-xs transition-transform group-hover:rotate-180"></i>
+            </button>
+            <div class="absolute top-full left-0 bg-white shadow-lg rounded-lg w-80 xl:w-96 p-4 mt-2 opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto z-50">
+              <a href="/services/cardiology" class="block p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                <div class="font-medium text-gray-900">Cardiology</div>
+                <div class="text-sm text-gray-600">Heart and cardiovascular care</div>
+              </a>
+              <a href="/services/neurology" class="block p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                <div class="font-medium text-gray-900">Neurology</div>
+                <div class="text-sm text-gray-600">Brain and nervous system</div>
+              </a>
+              <a href="/services/orthopedics" class="block p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                <div class="font-medium text-gray-900">Orthopedics</div>
+                <div class="text-sm text-gray-600">Bone and joint care</div>
+              </a>
+            </div>
+          </div> #}
+          <a href="/services" class="{{ current == '/services' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600' }} font-medium transition-colors">Services</a>
+          {# <a href="/doctors" class="{{ current == '/doctors' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600' }} font-medium transition-colors">Doctors</a>
+          <a href="/resources" class="{{ current == '/resources' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600' }} font-medium transition-colors">Resources</a>
+          <a href="/news" class="{{ current == '/news' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600' }} font-medium transition-colors">News</a> #}
+          <a href="/contact" class="{{ current == '/contact' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600' }} font-medium transition-colors">Contact</a>
+        </div>
+
+        {# Action Buttons #}
+        <div class="flex items-center space-x-2 sm:space-x-3">
+          {# Call Now Button (visible on sm and up) #}
+          <a href="tel:+YOUR-PHONE-NUMBER" class="hidden sm:flex items-center border border-green-600 text-green-600 hover:bg-green-600 hover:text-white px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200">
+            <i class="fa-solid fa-phone mr-1 sm:mr-2 text-xs"></i>
+            <span class="hidden md:inline">Call Now</span>
+            <span class="md:hidden">Call</span>
+          </a>
+
+          {# Mobile Menu Button #}
+          <button id="mobile-menu-button" class="lg:hidden text-gray-700 hover:text-blue-600 p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Toggle menu">
+            <i id="menu-icon" class="fas fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      {# Mobile Menu #}
+      <div id="mobile-menu" class="lg:hidden overflow-hidden transition-all duration-300 ease-in-out max-h-0">
+        <div class="border-t border-gray-100 py-4 space-y-1">
+          {# Call Now (mobile) #}
+          <a href="tel:+YOUR-PHONE-NUMBER" class="sm:hidden flex items-center justify-center bg-green-600 text-white px-4 py-3 rounded-lg font-medium mb-3 hover:bg-green-700 transition-colors">
+            <i class="fa-solid fa-phone mr-2"></i>Call Now
+          </a>
+
+          <a href="/about" class="{{ current == '/about' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50' }} block py-3 px-2 rounded-lg transition-colors">About</a>
+
+          {# Mobile Services Dropdown #}
+          {# <div class="relative">
+            <button id="mobile-services-btn" class="w-full flex items-center justify-between py-3 px-2 {{ current starts with '/services' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50' }} rounded-lg transition-colors">
+              <span>Services</span>
+              <i id="mobile-services-icon" class="fas fa-chevron-down text-sm transition-transform"></i>
+            </button>
+            <div id="mobile-submenu" class="overflow-hidden transition-all duration-300 ease-in-out max-h-0">
+              <div class="pl-4 space-y-1 mt-2">
+                <a href="/services/cardiology" class="block py-2 px-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-gray-50 rounded transition-colors">Cardiology</a>
+                <a href="/services/neurology" class="block py-2 px-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-gray-50 rounded transition-colors">Neurology</a>
+                <a href="/services/orthopedics" class="block py-2 px-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-gray-50 rounded transition-colors">Orthopedics</a>
+              </div>
+            </div>
+          </div> #}
+          <a href="/services" class="{{ current == '/services' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50' }} block py-3 px-2 rounded-lg transition-colors">Services</a>
+          {# <a href="/doctors" class="{{ current == '/doctors' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50' }} block py-3 px-2 rounded-lg transition-colors">Doctors</a>
+          <a href="/resources" class="{{ current == '/resources' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50' }} block py-3 px-2 rounded-lg transition-colors">Resources</a>
+          <a href="/news" class="{{ current == '/news' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50' }} block py-3 px-2 rounded-lg transition-colors">News</a> #}
+          <a href="/contact" class="{{ current == '/contact' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50' }} block py-3 px-2 rounded-lg transition-colors">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<script>
+(function() {
+  // Mobile menu functionality - wrapped in IIFE to avoid conflicts
+  const navMobileMenu = document.getElementById('mobile-menu');
+  const navMobileMenuBtn = document.getElementById('mobile-menu-button');
+  const navMenuIcon = document.getElementById('menu-icon');
+  const navMobileSubmenu = document.getElementById('mobile-submenu');
+  const navMobileServicesBtn = document.getElementById('mobile-services-btn');
+  const navMobileServicesIcon = document.getElementById('mobile-services-icon');
+
+  // Toggle mobile menu
+  navMobileMenuBtn?.addEventListener('click', () => {
+    const isOpen = navMobileMenu.style.maxHeight && navMobileMenu.style.maxHeight !== '0px';
+    
+    if (isOpen) {
+      navMobileMenu.style.maxHeight = '0px';
+      navMenuIcon.classList.remove('fa-times');
+      navMenuIcon.classList.add('fa-bars');
+      // Close submenu when main menu closes
+      navMobileSubmenu.style.maxHeight = '0px';
+      navMobileServicesIcon.classList.remove('rotate-180');
+    } else {
+      navMobileMenu.style.maxHeight = '500px';
+      navMenuIcon.classList.remove('fa-bars');
+      navMenuIcon.classList.add('fa-times');
+    }
+  });
+
+  // Toggle mobile submenu
+  function toggleNavSubmenu() {
+    const isOpen = navMobileSubmenu.style.maxHeight && navMobileSubmenu.style.maxHeight !== '0px';
+    
+    if (isOpen) {
+      navMobileSubmenu.style.maxHeight = '0px';
+      navMobileServicesIcon.classList.remove('rotate-180');
+    } else {
+      navMobileSubmenu.style.maxHeight = '200px';
+      navMobileServicesIcon.classList.add('rotate-180');
+    }
+  }
+
+  navMobileServicesBtn?.addEventListener('click', toggleNavSubmenu);
+
+  // Close mobile menu when clicking on links
+  const navMobileLinks = navMobileMenu?.querySelectorAll('a[href^="/"]');
+  navMobileLinks?.forEach(link => {
+    link.addEventListener('click', () => {
+      navMobileMenu.style.maxHeight = '0px';
+      navMenuIcon.classList.remove('fa-times');
+      navMenuIcon.classList.add('fa-bars');
+      navMobileSubmenu.style.maxHeight = '0px';
+      navMobileServicesIcon.classList.remove('rotate-180');
+    });
+  });
+
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!navMobileMenuBtn?.contains(e.target) && !navMobileMenu?.contains(e.target)) {
+      navMobileMenu.style.maxHeight = '0px';
+      navMenuIcon?.classList.remove('fa-times');
+      navMenuIcon?.classList.add('fa-bars');
+      navMobileSubmenu.style.maxHeight = '0px';
+      navMobileServicesIcon?.classList.remove('rotate-180');
+    }
+  });
+
+  // Handle window resize
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024) {
+      navMobileMenu.style.maxHeight = '0px';
+      navMenuIcon?.classList.remove('fa-times');
+      navMenuIcon?.classList.add('fa-bars');
+      navMobileSubmenu.style.maxHeight = '0px';
+      navMobileServicesIcon?.classList.remove('rotate-180');
+    }
+  });
+
+  // Make toggleSubmenu available globally for backward compatibility
+  window.toggleSubmenu = toggleNavSubmenu;
+})();
+</script>

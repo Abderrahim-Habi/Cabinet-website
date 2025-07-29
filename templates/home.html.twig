@@ -1,22 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Test{% endblock %}
+{% block title %}Cabinet{% endblock %}
 
 {% block body %}
-    <div class="max-w-4xl mx-auto px-4 py-8">
-    <h1 class="text-3xl font-bold text-center text-yellow-600 mb-6">Liste des articles</h1>
-    <ul class="space-y-6">
-        {% for post in posts %}
-            <li class="border p-6 rounded-xl shadow hover:shadow-lg transition">
-                <h2 class="text-xl font-semibold text-purple-800">{{ post.title }}</h2>
-                <p class="text-gray-600 mt-2">{{ post.content }}</p>
-            </li>
-        {% endfor %}
-    </ul>
-    
-    </div>
-
-
+    {{ include('home_components/herosection.html.twig') }}
+    {{ include('home_components/expertise.html.twig') }}
+    {{ include('home_components/services.html.twig') }}
+    {{ include('home_components/patient-review.html.twig') }}
+    {{ include('home_components/health-process.html.twig') }}
 {% endblock %}
 
 

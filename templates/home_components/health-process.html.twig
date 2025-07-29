@@ -1,0 +1,63 @@
+<section class="relative min-h-[600px] flex items-center justify-center overflow-hidden">
+  {# Image de fond #}
+  <div class="absolute inset-0">
+    <img
+      src="/health-care-process.jpg"
+      alt="Processus de soins"
+      class="object-cover w-full h-full"
+      loading="eager"
+    />
+    {# Superposition bleue #}
+    <div class="absolute inset-0 bg-blue-900/40"></div>
+  </div>
+
+  {# Contenu #}
+  <div class="relative z-10 container mx-auto px-4 py-16">
+    <div class="max-w-6xl mx-auto">
+      {# En-tête #}
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-16">
+        <div class="mb-8 lg:mb-0">
+          <p class="text-white/80 text-sm font-medium tracking-wider uppercase mb-4">NOTRE PROCESSUS</p>
+          <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Étapes vers une meilleure santé</h2>
+          <p class="text-white/90 text-lg max-w-md leading-relaxed">
+            Notre processus de soins est simple, clair, et axé sur un accompagnement personnalisé et efficace à chaque étape.
+          </p>
+        </div>
+      </div>
+
+      {# Étapes #}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 relative">
+        {% set steps = [
+          {number: "01", title: "Prise de rendez-vous", description: "Planifiez facilement votre visite chez nous"},
+          {number: "02", title: "Consultation", description: "Discutez de vos préoccupations avec nos spécialistes"},
+          {number: "03", title: "Évaluation", description: "Des examens approfondis selon votre état de santé"},
+          {number: "04", title: "Plan de traitement", description: "Un plan de soins personnalisé conçu pour vous"}
+        ] %}
+
+        {% for step in steps %}
+          <div class="flex flex-col items-start relative bg-gray-800/30 backdrop-blur-md p-6 text-white mb-4">
+            {# Numéro de l'étape #}
+            <div class="bg-blue-600 text-white font-bold text-xl px-4 py-2 mb-4 min-w-[60px] text-center">
+              {{ step.number }}
+            </div>
+
+            {# Contenu de l'étape #}
+            <div class="flex-1">
+              <h3 class="text-white font-semibold text-xl mb-3">{{ step.title }}</h3>
+              <p class="text-white/80 text-base leading-relaxed">{{ step.description }}</p>
+            </div>
+
+            {# Flèche (cachée pour le dernier élément) #}
+            {% if not loop.last %}
+              <div class="hidden lg:block absolute top-1/2 right-0 -translate-y-1/2 pointer-events-none">
+                <svg class="text-white/70 h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

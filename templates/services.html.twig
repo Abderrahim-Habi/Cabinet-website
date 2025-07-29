@@ -1,0 +1,124 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos Services{% endblock %}
+
+{% block body %}
+<section class="bg-white shadow-sm  py-10 " style="background-image: url('/service-bg.jpg'); background-size: cover; background-position: center;">
+  <div class="container mx-auto px-4 text-center">
+    <h1 class="text-4xl font-bold text-gray-900 mb-4">Services d'Endocrinologie</h1>
+    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+      Une expertise médicale complète pour tous vos troubles hormonaux et endocriniens
+    </p>
+  </div>
+</section>
+
+<section class="container mx-auto px-4 py-12 flex flex-col lg:flex-row gap-8">
+  <aside class="w-full lg:w-80 flex-shrink-0">
+    <div class="sticky top-8 shadow-lg bg-white rounded-lg">
+      <div class="p-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-6">Nos Spécialités</h2>
+        <nav class="space-y-2" id="sidebar-nav">
+          {% for service in services %}
+            <a 
+               data-id="{{ service.id }}"
+               class="scroll-link block w-full text-left p-4 rounded-lg transition border {{ activeService == service.id ? 'bg-blue-100 border-blue-500' : 'border-gray-200' }} cursor-pointer hover:bg-blue-50">
+                <i class="{{service.class}}"></i>
+                <span class="text-sm font-medium leading-tight ml-1">{{ service.title }}</span>
+            </a>
+          {% endfor %}
+        </nav>
+      </div>
+    </div>
+  </aside>
+
+  <main class="flex-1 space-y-16">
+    {% for service in services %}
+      <section id="{{ service.id }}" class="scroll-mt-35">
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+          <div class="grid lg:grid-cols-2">
+            <div class="relative h-80 lg:h-auto">
+              <img src="{{ asset(service.image) }}" alt="{{ service.title }}"
+                   class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-transparent"></div>
+            </div>
+            <div class="p-8 lg:p-12">
+              <h2 class="text-3xl font-bold text-gray-900 mb-6">{{ service.title }}</h2>
+              <div class="prose prose-lg text-gray-700 leading-relaxed">
+                {% for paragraph in service.content|split('\n\n') %}
+                  <p class="mb-6 text-justify">{{ paragraph|trim }}</p>
+                {% endfor %}
+              </div>
+              <div class="mt-8 pt-6 border-t border-gray-200">
+                <a href="/contact" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition">
+                  Prendre rendez-vous
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    {% endfor %}
+  </main>
+</section>
+
+<section class="bg-blue-600 text-white py-16">
+  <div class="container mx-auto px-4 text-center">
+    <h2 class="text-3xl font-bold mb-4">Besoin d'une consultation ?</h2>
+    <p class="text-xl mb-8 text-blue-100">
+      Notre équipe d'endocrinologues est à votre disposition pour vous accompagner
+    </p>
+    <a href="/contact"
+       class="inline-block bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold">
+      Contactez-nous
+    </a>
+  </div>
+</section>
+
+<script>
+  function initSidebar() {
+  const sections = document.querySelectorAll("main section[id]");
+  const navLinks = document.querySelectorAll("#sidebar-nav a");
+
+  navLinks.forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const targetId = link.dataset.id;
+      const section = document.getElementById(targetId);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        const id = entry.target.getAttribute("id");
+        const link = document.querySelector(`#sidebar-nav a[data-id="${id}"]`);
+        if (entry.isIntersecting && link) {
+          navLinks.forEach(l => l.classList.remove("bg-blue-100", "border-blue-500"));
+          link.classList.add("bg-blue-100", "border-blue-500");
+        }
+      });
+    },
+    {
+      rootMargin: "-50% 0px -50% 0px",
+      threshold: 0.25,
+    }
+  );
+
+  sections.forEach(section => observer.observe(section));
+}
+
+document.addEventListener("DOMContentLoaded", initSidebar);
+
+// Re-exécuter au retour arrière (bfcache)
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    initSidebar();
+  }
+});
+
+</script>
+
+{% endblock %}
