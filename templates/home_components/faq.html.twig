@@ -1,0 +1,77 @@
+<div x-data="{ openItems: [] }">
+  <!-- FAQ Section -->
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <span class="inline-block text-gray-700 px-4 py-2 rounded-full text-sm font-medium mb-8">FAQ</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-6">Answers to your questions</h2>
+      <p class="text-gray-700 text-lg max-w-2xl mx-auto">
+        Get quick, clear information about our services,<br> appointments, support, and more
+      </p>
+    </div>
+
+    <!-- FAQ Items -->
+    <div class="space-y-4">
+      {% for faq in [
+        { id: 1, question: "How do I book an appointment?", answer: "You can book an appointment through our online booking system, by calling our office, or by visiting us in person. Our staff will help you find the best time slot that works for your schedule." },
+        { id: 2, question: "Do you accept walk-in patients?", answer: "Yes, we accept walk-in patients based on availability. However, we recommend booking an appointment in advance to ensure you receive care at your preferred time." },
+        { id: 3, question: "What should I bring for my first visit?", answer: "Please bring a valid ID, your insurance card, a list of current medications, and any relevant medical records or test results from previous healthcare providers." },
+        { id: 4, question: "Are your doctors licensed and experienced?", answer: "Yes, all our doctors are fully licensed and board-certified in their respective specialties. Our team has years of experience providing quality healthcare services." },
+        { id: 5, question: "Can I reschedule or cancel my appointment?", answer: "Yes, you can reschedule or cancel your appointment by calling our office at least 24 hours in advance. You can also manage your appointments through our patient portal." },
+        { id: 6, question: "Do you accept health insurance?", answer: "We accept most major health insurance plans. Please contact our office with your insurance information to verify coverage and benefits before your visit." }
+      ] %}
+        <div class="border-b border-gray-300 last:border-b-0">
+          <button
+            @click="openItems.includes({{ faq.id }}) ? openItems = openItems.filter(id => id !== {{ faq.id }}) : openItems.push({{ faq.id }})"
+            class="w-full flex items-center justify-between py-6 text-left hover:text-gray-700 transition-colors"
+          >
+            <span class="text-lg font-semibold text-gray-900">{{ faq.question }}</span>
+            <div
+              class="ml-3 w-8 h-8 bg-teal-600 rounded-full flex items-center justify-center flex-shrink-0 transition-transform duration-300"
+              :class="openItems.includes({{ faq.id }}) ? 'rotate-90' : 'rotate-0'"
+            >
+              <i class="fas fa-arrow-right text-white text-sm"></i>
+            </div>
+          </button>
+          <div x-show="openItems.includes({{ faq.id }})" class="pb-6 pr-6" x-transition>
+            <p class="text-gray-700 leading-relaxed">{{ faq.answer }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+
+  <!-- CTA Section -->
+  <div class="max-w-7xl mx-auto mb-3 px-6">
+    <div class="bg-[#057C8B] relative overflow-hidden rounded-4xl">
+      <!-- Dotted Pattern Overlay -->
+      <div
+        class="absolute inset-0 opacity-10"
+        style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 20px 20px;"
+      ></div>
+
+      <div class="relative max-w-4xl mx-auto px-4 py-16 text-center">
+        <h2 class="text-4xl md:text-5xl font-bold text-white leading-tight mb-6">
+          Your wellness journey<br> begins  in one click
+        </h2>
+        <p class="text-teal-100 text-lg mb-8 max-w-2xl mx-auto">
+          Book your appointment today and experience<br> expert care designed around you to be better
+        </p>
+
+        <div class="flex gap-4 justify-center">
+          <button class="bg-white text-black font-semibold px-8 py-3 rounded-full flex items-center gap-2">
+            Contact us
+            <i class="fas fa-arrow-right text-black text-sm"></i>
+          </button>
+          <button class="bg-transparent text-white font-semibold px-8 py-3 rounded-full flex items-center gap-2">
+            Our services
+            <i class="fas fa-arrow-right text-white text-sm" style="transform: rotate(315deg);"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  

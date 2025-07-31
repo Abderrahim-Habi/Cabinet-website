@@ -1,53 +1,65 @@
-<section class="py-20 bg-white">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="text-center mb-16">
-      <h2 class="text-4xl font-bold text-[#2D3748] mb-4">
-        Domaines d'Expertise
-      </h2>
-      <p class="text-lg text-gray-600 max-w-3xl mx-auto">
-        Prise en charge spécialisée des troubles endocriniens avec des traitements fondés sur des données scientifiques et un accompagnement personnalisé.
-      </p>
+<section class="bg-[#f5f1eb] py-16 px-6">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8"> <!-- réduit de gap-16 à gap-8 -->
+    
+    <!-- Left Side -->
+<div class="relative w-full flex flex-col justify-between items-start">
+  <!-- About Us Header -->
+  <div class="text-gray-600 px-4 py-2 rounded-full text-sm font-medium mb-6 border border-[rgba(233,230,223,1)]">
+    About us
+  </div>
+
+  <!-- Image -->
+  <div class="w-full overflow-hidden transition-transform duration-500 hover:scale-105">
+    <img
+      src="/carte_visite.png"
+      alt="Healthcare team of doctors and nurses"
+      class="w-full h-auto object-cover rounded-2xl shadow-lg lg:w-[400px] lg:h-[250px]"
+    />
+  </div>
+</div>
+
+
+
+
+    <!-- Right Side -->
+    <div class="space-y-6"> <!-- réduit de space-y-8 à space-y-6 -->
+      <!-- Main Description -->
+      <div class="space-y-4"> <!-- réduit de space-y-6 à space-y-4 -->
+        <p class="text-3xl lg:text-4xl font-medium leading-relaxed">
+          We provide comprehensive detailed healthcare solutions 
+          <span class="inline-flex items-center gap-2 mx-2">
+            <i class="fas fa-stethoscope text-teal-600 text-xl"></i>
+            <i class="fas fa-times text-teal-600 text-xl"></i>
+            <i class="fas fa-heartbeat text-teal-600 text-xl"></i>
+            <i class="fas fa-heart text-teal-600 text-xl"></i>
+          </span>
+          from experts in Medical support,
+          <span class="text-gray-500 block">
+            diagnostics, and patient care run smoothly and efficiently, and managing tasks & clinical support
+          </span>
+        </p>
+      </div>
+
+      <!-- Statistics -->
+      <div class="grid grid-cols-2 gap-6 pt-6"> <!-- réduit gap-8 à gap-6 et pt-8 à pt-6 -->
+        {% for stat in [
+          { number: "300K+", description: "Patients treated w/ care" },
+          { number: "97%+", description: "Positive recovery" },
+          { number: "330+", description: "Certified professionals" },
+          { number: "24/7", description: "Active support" },
+          { number: "110+", description: "Specialized services" },
+          { number: "15+", description: "Years of experience" }
+        ] %}
+        <div class="space-y-2">
+          <i class="fas fa-arrow-down text-gray-400 text-sm mb-2" style="transform: rotate(315deg); translate"></i>
+          <div class="space-y-1">
+            <p class="text-3xl font-bold text-black">{{ stat.number }}</p>
+            <p class="text-gray-500 text-sm">{{ stat.description }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      {# Carte 1 : Diabète #}
-      <div class="hover:shadow-lg transition-shadow duration-300 border border-gray-100 cursor-pointer rounded-lg bg-white">
-        <div class="text-center pb-4 px-6 pt-6">
-          <div class="w-16 h-16 bg-[#E8F1F8] rounded-full flex items-center justify-center mx-auto mb-4">
-            <i class="fas fa-tint text-[#2B6CB0] text-2xl"></i>
-          </div>
-          <h3 class="text-xl text-[#2D3748] font-semibold mb-2">Prise en charge du diabète</h3>
-          <p class="text-gray-600 text-center text-sm">
-            Suivi complet du diabète de type 1, type 2 et gestationnel avec protocoles de traitement et de surveillance avancés.
-          </p>
-        </div>
-      </div>
-
-      {# Carte 2 : Thyroïde #}
-      <div class="hover:shadow-lg transition-shadow duration-300 border border-gray-100 cursor-pointer rounded-lg bg-white">
-        <div class="text-center pb-4 px-6 pt-6">
-          <div class="w-16 h-16 bg-[#E8F1F8] rounded-full flex items-center justify-center mx-auto mb-4">
-            <i class="fas fa-user-md text-[#2B6CB0] text-2xl"></i>
-          </div>
-          <h3 class="text-xl text-[#2D3748] font-semibold mb-2">Troubles de la thyroïde</h3>
-          <p class="text-gray-600 text-center text-sm">
-            Diagnostic et traitement des pathologies thyroïdiennes: hyperthyroïdie, hypothyroïdie et nodules thyroïdiens.
-          </p>
-        </div>
-      </div>
-
-      {# Carte 3 : Traitement hormonal #}
-      <div class="hover:shadow-lg transition-shadow duration-300 border border-gray-100 cursor-pointer rounded-lg bg-white">
-        <div class="text-center pb-4 px-6 pt-6">
-          <div class="w-16 h-16 bg-[#E8F1F8] rounded-full flex items-center justify-center mx-auto mb-4">
-            <i class="fas fa-dna text-[#2B6CB0] text-2xl"></i>
-          </div>
-          <h3 class="text-xl text-[#2D3748] font-semibold mb-2">Traitements hormonaux</h3>
-          <p class="text-gray-600 text-center text-sm">
-            Thérapies de substitution hormonale et traitements des troubles hormonaux des glandes surrénales, hypophysaires et reproductives.
-          </p>
-        </div>
-      </div>
-    </div>
   </div>
 </section>

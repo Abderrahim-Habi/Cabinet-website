@@ -1,91 +1,53 @@
-{# Section Services #}
-<section id="services" class="py-20 bg-[#F7FAFC]">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-      <div>
-        <h2 class="text-4xl font-bold text-[#2D3748] mb-8">
-          Services Complets
-        </h2>
-        <div class="space-y-6">
-          <div class="flex items-start space-x-4">
-            <div class="w-8 h-8 bg-[#2B6CB0] rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-              <i class="fas fa-check text-white text-sm"></i>
-            </div>
-            <div>
-              <h3 class="font-semibold text-[#2D3748] mb-2">
-                Gestion et Éducation du Diabète
-              </h3>
-              <p class="text-gray-600">
-                Prise en charge complète du diabète incluant thérapie à l'insuline, 
-                surveillance continue de la glycémie, et conseils sur le mode de vie.
-              </p>
-            </div>
-          </div>
-          <div class="flex items-start space-x-4">
-            <div class="w-8 h-8 bg-[#2B6CB0] rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-              <i class="fas fa-check text-white text-sm"></i>
-            </div>
-            <div>
-              <h3 class="font-semibold text-[#2D3748] mb-2">
-                Tests de Fonction Thyroïdienne
-              </h3>
-              <p class="text-gray-600">
-                Diagnostics avancés de la thyroïde incluant échographie, biopsie, 
-                et panels hormonaux complets.
-              </p>
-            </div>
-          </div>
-          <div class="flex items-start space-x-4">
-            <div class="w-8 h-8 bg-[#2B6CB0] rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-              <i class="fas fa-check text-white text-sm"></i>
-            </div>
-            <div>
-              <h3 class="font-semibold text-[#2D3748] mb-2">
-                Thérapie de Remplacement Hormonal
-              </h3>
-              <p class="text-gray-600">
-                Traitements hormonaux personnalisés pour la ménopause, l’andropause, 
-                et autres déficiences endocriniennes.
-              </p>
-            </div>
-          </div>
-          <div class="flex items-start space-x-4">
-            <div class="w-8 h-8 bg-[#2B6CB0] rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-              <i class="fas fa-check text-white text-sm"></i>
-            </div>
-            <div>
-              <h3 class="font-semibold text-[#2D3748] mb-2">
-                Traitement des Troubles Métaboliques
-              </h3>
-              <p class="text-gray-600">
-                Prise en charge spécialisée de l'obésité, du syndrome métabolique, 
-                et des troubles lipidiques avec une approche intégrée.
-              </p>
-            </div>
-          </div>
-          <div class="flex items-start space-x-4">
-            <div class="w-8 h-8 bg-[#2B6CB0] rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-              <i class="fas fa-check text-white text-sm"></i>
-            </div>
-            <div>
-              <h3 class="font-semibold text-[#2D3748] mb-2">
-                Gestion de l’Ostéoporose
-              </h3>
-              <p class="text-gray-600">
-                Évaluation et traitement de la santé osseuse incluant les scans DEXA 
-                et stratégies de prévention.
-              </p>
+<div class="max-w-7xl mx-auto px-4 py-16">
+  <!-- Header Section -->
+  <div class="text-center mb-12">
+    <span class="inline-block text-gray-600 px-4 py-2 rounded-full text-sm font-medium mb-8">
+      Services
+    </span>
+
+    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Expert care made simple</h2>
+
+    <p class="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">
+      We offer a wide range of expert-led healthcare services built to support your well-being
+    </p>
+
+    <button class="inline-flex items-center gap-2 text-gray-900 font-medium hover:text-gray-700 transition-colors">
+      View all services
+      <i class="fas fa-arrow-right text-sm"></i>
+    </button>
+  </div>
+
+  <!-- Services Grid -->
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
+    {% for service in [
+      { name: "General care", image: "/services/general-care.png", href: "/services/general-care" },
+      { name: "Cardiology", image: "/services/cardio.png", href: "/services/cardiology" },
+      { name: "Orthopedics", image: "/services/orthopedics.png", href: "/services/orthopedics" },
+      { name: "Gastroenterology", image: "/services/gastro.png", href: "/services/gastroenterology" },
+      { name: "Neurology", image: "/services/neurology.png", href: "/services/neurology" },
+      { name: "Pediatrics", image: "/services/pediatrics.png", href: "/services/pediatrics" }
+    ] %}
+      <div class="group relative h-130 rounded-2xl overflow-hidden cursor-pointer transition-transform hover:scale-105">
+        <!-- Background Image -->
+        <img
+          src="{{ service.image ?: '/placeholder.svg' }}"
+          alt="{{ service.name }}"
+          class="absolute w-full h-full object-cover transition-transform group-hover:scale-110"
+        />
+
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors"></div>
+
+        <!-- Content -->
+        <div class="absolute inset-0 flex flex-col justify-end p-6">
+          <div class="flex items-end justify-between">
+            <h3 class="text-white text-xl font-semibold">{{ service.name }}</h3>
+            <div class="w-8 h-8 bg-white backdrop-blur-sm rounded-full flex items-center justify-center transition-colors">
+              <i class="fas fa-arrow-right" style="transform: rotate(315deg); translate"></i>
             </div>
           </div>
         </div>
       </div>
-      <div class="relative">
-        <img
-          src="https://readdy.ai/api/search-image?query=modern%20medical%20consultation%20room%20with%20endocrinology%20equipment%20professional%20healthcare%20setting%20clean%20white%20environment%20with%20medical%20charts%20and%20diagnostic%20tools&width=600&height=500&seq=services001&orientation=landscape"
-          alt="Services Médicaux"
-          class="w-full h-full object-cover rounded-lg shadow-lg"
-        >
-      </div>
-    </div>
+    {% endfor %}
   </div>
-</section>
+</div>

@@ -1,0 +1,39 @@
+<div class="max-w-7xl mx-auto px-4 py-16">
+  <!-- Header Section -->
+  <div class="text-center mb-16">
+    <span class="inline-block  text-gray-600 px-4 py-2 rounded-full text-sm font-medium mb-8">
+      Features
+    </span>
+    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight max-w-4xl mx-auto">
+      Healthcare features designed <br>for clarity and care
+    </h2>
+  </div>
+
+  <!-- Features Grid -->
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {% for feature in [
+      { icon: 'plus', title: "Advanced diagnosis", description: "Quick and precise care results" },
+      { icon: 'stethoscope', title: "Modern surgical", description: "Equipped for safe & surgeries" },
+      { icon: 'cog', title: "Innovative treatments", description: "Access to medical advancement" },
+      { icon: 'heart', title: "Patient-centric care", description: "Treatment plans tailored to you" },
+      { icon: 'star', title: "Specialized staff", description: "Experts across every specialty" },
+      { icon: 'calendar-alt', title: "Smooth appointment", description: "Easy, fast, and simple bookings" },
+      { icon: 'heartbeat', title: "Emergency response", description: "Fast, expert action when it matters" },
+      { icon: 'phone-alt', title: "24/7 patient support", description: "Care and guidance you need" },
+      { icon: 'flask', title: "In-house lab testing", description: "Fast results without the wait" }
+    ] %}
+      <div class="flex items-start gap-4">
+        <!-- Icon -->
+        <div class="w-12 h-12 bg-[#0a7c8b0d] rounded-full flex items-center justify-center flex-shrink-0">
+          <i class="fas fa-{{ feature.icon }} text-[#057C8B] text-xl"></i>
+        </div>
+
+        <!-- Content -->
+        <div class="space-y-2">
+          <h3 class="text-lg font-semibold text-gray-900">{{ feature.title }}</h3>
+          <p class="text-gray-400 leading-relaxed">{{ feature.description }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

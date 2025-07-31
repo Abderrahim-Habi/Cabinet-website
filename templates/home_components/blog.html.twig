@@ -1,0 +1,83 @@
+<div class="max-w-7xl mx-auto px-4 py-16">
+  <!-- Header Section -->
+  <div class="text-center mb-16">
+    <span class="inline-block  text-gray-600 px-4 py-2 rounded-full text-sm font-medium mb-8">
+      Blogs
+    </span>
+
+    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-6">
+      Insights to keep you healthy
+    </h2>
+
+    <p class="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">
+      Explore expert tips, health news, and patient-friendly <br>articles to guide your wellness journey
+    </p>
+
+    <button class="inline-flex items-center gap-2 text-gray-900 font-medium hover:text-gray-700 transition-colors">
+      View all blogs
+      <i class="fas fa-arrow-right text-sm"></i>
+    </button>
+  </div>
+
+  <!-- Blog Posts Grid -->
+  <div class="grid md:grid-cols-3 gap-8">
+    {% for post in [
+      { 
+        id: 1,
+        title: "How routine shape a healthier future for your child",
+        image: "/blog/blog1.png",
+        date: "Apr 28, 2025",
+        readTime: "5 min read",
+        href: "/blog/routine-healthier-future-child"
+      },
+      { 
+        id: 2,
+        title: "How to protect your joints before they start hurting",
+        image: "/blog/blog2.png",
+        date: "Apr 2, 2025",
+        readTime: "5 min read",
+        href: "/blog/protect-joints-before-hurting"
+      },
+      { 
+        id: 3,
+        title: "What your body is trying to say when you feel bloated",
+        image: "/blog/blog3.png",
+        date: "Apr 6, 2025",
+        readTime: "4 min read",
+        href: "/blog/body-signals-bloated-feeling"
+      }
+    ] %}
+      <article class="group cursor-pointer">
+        <div class="space-y-4">
+          <!-- Blog Image -->
+          <div class="relative h-90 rounded-2xl overflow-hidden">
+            <img
+              src="{{ post.image ?: '/placeholder.svg' }}"
+              alt="{{ post.title }}"
+              class="absolute w-full h-full object-cover transition-transform group-hover:scale-105"
+            />
+          </div>
+
+          <!-- Blog Content -->
+          <div class="space-y-3">
+            <h3 class="text-xl font-semibold text-gray-900 leading-tight group-hover:text-gray-700 transition-colors">
+              {{ post.title }}
+            </h3>
+
+            <!-- Meta Information -->
+            <div class="flex items-center gap-4 text-sm text-gray-500">
+              <div class="flex items-center gap-1">
+                <i class="fas fa-calendar-alt text-sm"></i>
+                <span>{{ post.date }}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <i class="fas fa-clock text-sm"></i>
+                <span>{{ post.readTime }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</div>
