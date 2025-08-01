@@ -1,4 +1,11 @@
 {# templates/partials/hero.html.twig #}
+{% set images = {
+  'avatars': [
+    '/logo_cabinet.png',
+    '/logo_cabinet.png',
+    '/logo_cabinet.png'
+  ],
+} %}
 <section class="bg-[#f5f1eb]">
 
   <main class="max-w-7xl mx-auto px-6 py-12">
@@ -8,9 +15,9 @@
         <!-- Reviews Section -->
         <div class="flex items-center gap-4">
           <div class="flex -space-x-2">
-            {% for i in 0..3 %}
+            {% for avatar in images.avatars %}
               <div class="w-10 h-10 rounded-full bg-gray-300 border-2 border-white overflow-hidden">
-                <img src="/placeholder.svg?height=40&width=40" alt="review" class="w-full h-full object-cover" />
+                <img src="{{ avatar }}" alt="Patient review" class="w-full h-full object-cover" width="40" height="40" />
               </div>
             {% endfor %}
             <div class="w-10 h-10 rounded-full bg-teal-600 border-2 border-white flex items-center justify-center">
