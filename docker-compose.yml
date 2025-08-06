@@ -11,6 +11,8 @@ services:
       POSTGRES_DB: cabinet
     volumes:
       - cabinet_db_data:/var/lib/postgresql/data:rw
+    ports:
+      - "5432:5432"
     healthcheck:
       test: ["CMD", "pg_isready", "-d", "aimaf", "-U", "symfony"]
       interval: 10s

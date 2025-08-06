@@ -1,0 +1,59 @@
+testimonials:
+  title: Testimonials
+  heading: >
+    What our patients say about<br />their care experience
+  description: Real stories and honest reviews from those we've cared for
+
+testimonial_1:
+  text: Every step was handled with care, empathy, and support — they really took the time to explain everything clearly.
+  name: Emily Carter
+  specialty: Cardiology
+  rating: 5
+
+testimonial_2:
+  text: The doctors were warm, professional, and made me feel at ease every step of the way.
+  name: Noah Reed
+  specialty: Neurology
+  rating: 4
+
+testimonial_3:
+  text: Booking the appointment was quick, smooth, and stress-free.
+  name: Ethan Brooks
+  specialty: Dermatology
+  rating: 5
+
+testimonial_4:
+  text: The clean environment and competent staff gave me full confidence.
+  name: James Walker
+  specialty: Orthopedics
+  rating: 4
+
+testimonial_5:
+  text: The reception and process were simple and well-guided.
+  name: Sophia Mitchell
+  specialty: Pediatrics
+  rating: 3
+
+testimonial_6:
+  text: The whole process was quick and pleasant, with caring staff.
+  name: Ava Collins
+  specialty: Gastroenterology
+  rating: 5
+
+testimonial_7:
+  text: I was supported both emotionally and medically throughout my treatment.
+  name: Olivia Bennett
+  specialty: General Care
+  rating: 4
+
+testimonial_8:
+  text: The doctors made me feel completely at ease during therapy.
+  name: Liam Hayes
+  specialty: Neurology
+  rating: 5
+
+testimonial_9:
+  text: Everything was explained clearly during my visit, which greatly reassured me.
+  name: Grace Foster
+  specialty: Mental Health
+  rating: 4

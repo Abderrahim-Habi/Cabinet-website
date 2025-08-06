@@ -1,0 +1,49 @@
+<div class="bg-[#f5f1eb] ">
+  <!-- Header Section -->
+  <div class="max-w-7xl mx-auto px-4 pt-10 pb-10">
+    <div class="text-center mb-16">
+      <!-- Icon -->
+      <div class="flex items-center justify-center gap-4 mb-8">
+        <!-- Icône dans un cercle -->
+        <div class="w-16 h-16 bg-teal-600 rounded-full flex items-center justify-center">
+          <i class="{{ images.icon }} text-white text-2xl"></i>
+        </div>
+        
+        <!-- Titre dynamique -->
+        <h1 class="text-5xl md:text-4xl font-bold text-gray-900">{{ images.title }}</h1>
+      </div>
+
+      <!-- Description dynamique -->
+      <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+        {{ images.description }}
+      </p>
+    </div>
+
+    <!-- Images Section -->
+    <div class="grid lg:grid-cols-2 gap-8">
+      <!-- Left Image -->
+      <div class="relative h-[500px] rounded-3xl overflow-hidden">
+        <img
+          src="{{ images.images.image1 }}"
+          alt="{{ images.title }} image 1"
+          class="absolute w-full h-full object-cover"
+          style="object-position: center"
+          width="800"
+          height="500"
+        />
+      </div>
+
+      <!-- Right Image -->
+      <div class="relative h-[500px] rounded-3xl overflow-hidden">
+        <img
+          src="{{ images.images.image2 }}"
+          alt="{{ images.title }} image 2"
+          class="absolute w-full h-full object-cover"
+          style="object-position: center"
+          width="400"
+          height="500"
+        />
+      </div>
+    </div>
+  </div>
+</div>

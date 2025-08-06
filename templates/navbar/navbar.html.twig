@@ -1,26 +1,104 @@
 {# templates/partials/navbar.html.twig #}
-<header class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto sticky top-0 bg-[#f5f1eb] z-50">
-  <div class="flex items-center">
-    <div class="w-6 h-6rounded-sm flex items-center justify-center">
-      <span class="text-black text-xl font-bold">+</span>
-    </div>
-    <span class="text-xl font-semibold text-black">Cureva</span>
-  </div>
-
-  <div class="flex items-end ">
-    <nav class="hidden md:flex items-end py-2 gap-8 mr-8">
-      <a href="#" class="text-gray-700 hover:text-black">About</a>
-      <a href="#" class="text-gray-700 hover:text-black">Services</a>
-      <a href="#" class="text-gray-700 hover:text-black">Doctors</a>
-      <a href="#" class="text-gray-700 hover:text-black">Blog</a>
-    </nav>
-
-    <a href="#"
-      class="bg-[#057C8B] hover:bg-[#5ea5ae] text-white px-6 py-2 rounded-full flex items-center transition-all duration-300 ease-in-out transform hover:scale-105">
-      Contact us
-      <i class="fas fa-arrow-right ml-2 text-sm transition-transform duration-300 group-hover:translate-x-1"></i>
+<header class="sticky top-0 bg-[#f5f1eb] z-50" x-data="{ isMobileMenuOpen: false }">
+  <div class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto">
+    <!-- Logo -->
+    <div class="flex items-center">
+      <div class="w-6 h-6 rounded-sm flex items-center justify-center">
+        <span class="text-black text-xl font-bold">+</span>
+      </div>
+    <a href="{{ path('app_home', {'_locale': app.request.locale}) }}" class="text-xl font-semibold text-black ml-1">
+      Dr.Ouafe El Meh
     </a>
+    </div>
 
+    <!-- Desktop Navigation -->
+    <div class="flex items-center">
+      <nav class="hidden md:flex items-center py-2 gap-8 mr-8">
+        {% for link in [
+          { name: "About", href: path('app_home', {'_locale': app.request.locale}) },
+          { name: "Services", href: path('app_services', {'_locale': app.request.locale}) },
+          { name: "Doctors", href: path('app_home', {'_locale': app.request.locale}) },
+          { name: "Blog", href: path('app_home', {'_locale': app.request.locale}) }
+        ] %}
+          <a href="{{ link.href }}" class="text-gray-700 hover:text-black transition-colors">
+            {{ link.name | trans({}, 'navbar') }}
+          </a>
+        {% endfor %}
+      </nav>
+
+      <!-- Contact Button - Desktop -->
+      <a href="#" class="hidden md:flex bg-[#057C8B] hover:bg-[#5ea5ae] text-white px-6 py-2 rounded-full items-center transition-all duration-300 ease-in-out transform hover:scale-105 group">
+        {{ 'Contact us' | trans({}, 'navbar') }}
+        <i class="fas fa-arrow-right ml-2 text-sm transition-transform duration-300 group-hover:translate-x-1"></i>
+      </a>
+      <!-- Lang Switcher Desktop -->
+      <div class="hidden md:flex items-center gap-2 ml-4">
+        {% set currentLocale = app.request.locale %}
+        {% set targetLocale = currentLocale == 'fr' ? 'en' : 'fr' %}
+        {% set flagIcon = targetLocale == 'fr' ? '/fr_flag.png' : '/en_flag.png' %}
+        <a href="{{ path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')|merge({'_locale': targetLocale})) }}"
+          class="w-6 h-6 rounded-full overflow-hidden hover:scale-105 transition-transform"
+          title="{{ targetLocale|upper }}"
+        >
+          <img src="{{ flagIcon }}" alt="{{ targetLocale|upper }} flag" class="w-full h-full object-cover" />
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        @click="isMobileMenuOpen = !isMobileMenuOpen"
+        class="md:hidden w-10 h-10 bg-[#057C8B] rounded-full flex items-center justify-center text-white"
+        aria-label="Toggle mobile menu"
+      >
+        <i x-show="!isMobileMenuOpen" class="fas fa-bars text-sm"></i>
+        <i x-show="isMobileMenuOpen" class="fas fa-times text-sm"></i>
+      </button>
+    </div>
   </div>
 
+  <!-- Mobile Menu -->
+  <div 
+    x-show="isMobileMenuOpen" 
+    x-transition
+    class="md:hidden bg-[#f5f1eb] border-t border-gray-200"
+  >
+    <nav class="px-6 py-4 space-y-4">
+      {% for link in [
+        { name: "About", href: path('app_home', {'_locale': app.request.locale}) },
+        { name: "Services", href: path('app_services', {'_locale': app.request.locale}) },
+        { name: "Doctors", href: path('app_home', {'_locale': app.request.locale}) },
+        { name: "Blog", href: path('app_home', {'_locale': app.request.locale}) }
+      ] %}
+        <a
+          href="{{ link.href }}"
+          class="block text-gray-700 hover:text-black transition-colors py-2"
+          @click="isMobileMenuOpen = false"
+        >
+          {{ link.name | trans({}, 'navbar') }}
+        </a>
+      {% endfor %}
+
+      <!-- Language Switcher Mobile -->
+      <div class="pt-2">
+        {% set currentLocale = app.request.locale %}
+        {% set targetLocale = currentLocale == 'fr' ? 'en' : 'fr' %}
+        {% set flagIcon = targetLocale == 'fr' ? '/fr_flag.png' : '/en_flag.png' %}
+        <a href="{{ path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')|merge({'_locale': targetLocale})) }}"
+          class="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-black"
+          title="{{ targetLocale|upper }}"
+        >
+          <img src="{{ flagIcon }}" alt="{{ targetLocale|upper }} flag" class="w-5 h-5 object-cover rounded-full" />
+          {{ targetLocale|upper }}
+        </a>
+      </div>
+
+      <!-- Contact Button - Mobile -->
+      <div class="pt-4">
+        <a href="#" class="w-full bg-[#057C8B] hover:bg-[#5ea5ae] text-white px-6 py-2 rounded-full flex items-center justify-center transition-all duration-300 ease-in-out group">
+          {{ 'Contact us' | trans({}, 'navbar') }}
+          <i class="fas fa-arrow-right ml-2 text-sm transition-transform duration-300 group-hover:translate-x-1"></i>
+        </a>
+      </div>
+    </nav>
+  </div>
 </header>

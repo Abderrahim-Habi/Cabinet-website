@@ -1,0 +1,32 @@
+benefits:
+  title: Benefits
+  heading: >
+    Grow with healthcare support<br />shaped by trust & care
+
+  card_1:
+    class: "lg:row-start-1 lg:col-start-1"
+    icon: "fas fa-heart"
+    title: Support & care
+    description: Personalized healthcare services delivered with empathy & dedication
+
+  card_2:
+    class: "lg:row-start-1 lg:col-start-2"
+    icon: "fas fa-dna"
+    title: Cutting-edge innovation
+    description: Advanced treatments powered by modern technology and experts
+
+  card_3:
+    class: "lg:row-start-2 lg:col-start-1"
+    icon: "fas fa-plus"
+    title: Reliable expertise
+    description: Work with qualified specialists who understand your healthcare
+
+  card_4:
+    class: "lg:row-start-2 lg:col-start-2"
+    icon: "fas fa-heartbeat"
+    title: Seamless support
+    description: First visit to follow-up care, we make every step smooth and stress-free
+
+  cta:
+    title: Ready for better care?
+    description: Our commitment to innovation drives better outcomes for every patient

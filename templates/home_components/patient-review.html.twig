@@ -1,119 +1,47 @@
 <div class="max-w-7xl mx-auto px-4 py-16">
-  <!-- Header Section -->
+  <!-- En-tête -->
   <div class="text-center mb-16">
     <span class="inline-block text-gray-600 px-4 py-2 rounded-full text-sm font-medium mb-8">
-      Testimonials
+      {{ 'testimonials.title'|trans({}, 'testimonial') }}
     </span>
 
     <h2 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-6">
-      What our patients say about
-      <br />
-      their care experience
+      {{ 'testimonials.heading'|trans({}, 'testimonial')|raw }}
     </h2>
 
-    <p class="text-gray-600 text-lg">Real stories and honest reviews from those we've cared for</p>
+    <p class="text-gray-600 text-lg">{{ 'testimonials.description'|trans({}, 'testimonial') }}</p>
   </div>
 
-  <!-- Testimonials Grid - Responsive Layout -->
-<div class="columns-1 sm:columns-2 md:columns-3 gap-6 space-y-6">
-    {% for testimonial in [
-      { 
-        id: 1, 
-        text: "Every part of the process was handled with care, empathy, and real support step of my visit — they genuinely cared about my comfort and took time to explain everything clearly", 
-        name: "Emily Carter", 
-        specialty: "Cardiology", 
-        avatar: "/logo_cabinet.png", 
-        rating: 5 
-      },
-      { 
-        id: 2, 
-        text: "The doctors were friendly, professional, and made me feel at ease during every step of my visit — they genuinely cared about my comfort and took time to explain everything clearly", 
-        name: "Noah Reed", 
-        specialty: "Neurology", 
-        avatar: "/logo_cabinet.png", 
-        rating: 4 
-      },
-      { 
-        id: 3, 
-        text: "Booking my appointment was quick, smooth, and totally stress-free", 
-        name: "Ethan Brooks", 
-        specialty: "Dermatology", 
-        avatar: "/logo_cabinet.png", 
-        rating: 5 
-      },
-      { 
-        id: 4, 
-        text: "Everything from the clean environment to the knowledgeable, attentive staff gave me full confidence in their care & support", 
-        name: "James Walker", 
-        specialty: "Orthopedics", 
-        avatar: "/logo_cabinet.png", 
-        rating: 4 
-      },
-      { 
-        id: 5, 
-        text: "Booking my appointment was quick, smooth, and stress-free, with helpful staff guiding me through the process", 
-        name: "Sophia Mitchell", 
-        specialty: "Pediatrics", 
-        avatar: "/logo_cabinet.png", 
-        rating: 3 
-      },
-      { 
-        id: 6, 
-        text: "The appointment process was quick and easy, with friendly staff guiding me throughout.", 
-        name: "Ava Collins", 
-        specialty: "Gastroenterology", 
-        avatar: "/logo_cabinet.png", 
-        rating: 5 
-      },
-      { 
-        id: 7, 
-        text: "They not only treated my condition with expertise, but also provided emotional support throughout the entire process", 
-        name: "Olivia Bennett", 
-        specialty: "General Care", 
-        avatar: "/logo_cabinet.png", 
-        rating: 4 
-      },
-      { 
-        id: 8, 
-        text: "The doctors were friendly, professional, and made me feel at ease therapy", 
-        name: "Liam Hayes", 
-        specialty: "Neurology", 
-        avatar: "/logo_cabinet.png", 
-        rating: 5 
-      },
-      { 
-        id: 9, 
-        text: "I appreciated how clearly everything was explained during my visit, which helped ease any worries I had", 
-        name: "Grace Foster", 
-        specialty: "Mental Health", 
-        avatar: "/logo_cabinet.png", 
-        rating: 4 
-      }
-    ] %}
-<div class="break-inside-avoid bg-[#efefefcc] border border-gray-100 rounded-2xl p-6 shadow-sm flex flex-col mb-6">
-        <!-- Star Rating - Customizable -->
+  <!-- Témoignages -->
+  <div class="columns-1 sm:columns-2 md:columns-3 gap-6 space-y-6">
+    {% for testimonial in 1..9 %}
+      <div class="break-inside-avoid bg-[#efefefcc] border border-gray-100 rounded-2xl p-6 shadow-sm flex flex-col mb-6">
+        <!-- Étoiles -->
         <div class="flex gap-1 mb-4">
+          {% set rating = ('testimonial_' ~ testimonial ~ '.rating')|trans({}, 'testimonial') %}
           {% for i in 1..5 %}
-            <i class="fas fa-star text-{{ i <= testimonial.rating ? 'orange-400' : 'gray-300' }} text-sm"></i>
+            <i class="fas fa-star text-{{ i <= rating ? 'orange-400' : 'gray-300' }} text-sm"></i>
           {% endfor %}
         </div>
 
-        <p class="text-gray-700 leading-relaxed mb-6 flex-grow">{{ testimonial.text }}</p>
-        
-        <!-- Separator -->
+        <!-- Texte -->
+        <p class="text-gray-700 leading-relaxed mb-6 flex-grow">
+          {{ ('testimonial_' ~ testimonial ~ '.text')|trans({}, 'testimonial') }}
+        </p>
+
         <hr class="border-gray-200 mb-6" />
 
         <div class="flex items-center gap-3">
           <img 
-            src="{{ testimonial.avatar }}" 
-            alt="{{ testimonial.name }}" 
-            width="40" 
-            height="40" 
+            src="/logo_cabinet.png"
+            alt="{{ ('testimonial_' ~ testimonial ~ '.name')|trans({}, 'testimonial') }}"
+            width="40"
+            height="40"
             class="rounded-full object-cover"
           />
           <div>
-            <h4 class="font-semibold text-gray-900">{{ testimonial.name }}</h4>
-            <p class="text-sm text-gray-500">{{ testimonial.specialty }}</p>
+            <h4 class="font-semibold text-gray-900">{{ ('testimonial_' ~ testimonial ~ '.name')|trans({}, 'testimonial') }}</h4>
+            <p class="text-sm text-gray-500">{{ ('testimonial_' ~ testimonial ~ '.specialty')|trans({}, 'testimonial') }}</p>
           </div>
         </div>
       </div>

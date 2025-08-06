@@ -1,64 +1,34 @@
 <div class="max-w-7xl mx-auto px-4 py-16">
-  <!-- Header -->
+  <!-- En-tête -->
   <div class="text-center mb-12">
     <span class="inline-block text-gray-600 px-4 py-2 rounded-full text-sm font-medium mb-8">
-      Benefits
+      {{ 'benefits.title'|trans({}, 'benefits') }}
     </span>
     <h1 class="text-4xl font-bold text-gray-900 leading-tight">
-      Grow with healthcare support<br />shaped by trust & care
+      {{ 'benefits.heading'|trans({}, 'benefits')|raw }}
     </h1>
   </div>
 
-  <!-- Grid Responsive -->
+  <!-- Grille responsive avec positions personnalisées -->
   <div class="grid gap-6 custom-md-grid lg:grid-cols-3 lg:grid-rows-2">
     
-    <!-- card -->
-    <div class="card bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition duration-300 lg:row-start-1 lg:col-start-1">
-      <div class="w-12 h-12 bg-[#057C8B] rounded-xl flex items-center justify-center mb-10">
-        <i class="fas fa-heart text-white text-xl"></i>
+    {% for card in 1..4 %}
+      <div class="card card{{ card }} bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition duration-300 {{ ('benefits.card_' ~ card ~ '.class')|trans({}, 'benefits') }}">
+        <div class="w-12 h-12 bg-[#057C8B] rounded-xl flex items-center justify-center mb-10">
+          <i class="{{ ('benefits.card_' ~ card ~ '.icon')|trans({}, 'benefits') }} text-white text-xl"></i>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">
+          {{ ('benefits.card_' ~ card ~ '.title')|trans({}, 'benefits') }}
+        </h3>
+        <p class="text-gray-600 leading-relaxed">
+          {{ ('benefits.card_' ~ card ~ '.description')|trans({}, 'benefits') }}
+        </p>
       </div>
-      <h3 class="text-xl font-semibold text-gray-900 mb-2">Support & care</h3>
-      <p class="text-gray-600 leading-relaxed">
-        Personalized healthcare services delivered with empathy & dedication
-      </p>
-    </div>
+    {% endfor %}
 
-    <!-- card1 -->
-    <div class="card1 bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition duration-300 lg:row-start-1 lg:col-start-2">
-      <div class="w-12 h-12 bg-[#057C8B] rounded-xl flex items-center justify-center mb-10">
-        <i class="fas fa-dna text-white text-xl"></i>
-      </div>
-      <h3 class="text-xl font-semibold text-gray-900 mb-2">Cutting-edge innovation</h3>
-      <p class="text-gray-600 leading-relaxed">
-        Advanced treatments powered by modern technology and experts
-      </p>
-    </div>
-
-    <!-- card2 -->
-    <div class="card2 bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition duration-300 lg:row-start-2 lg:col-start-1">
-      <div class="w-12 h-12 bg-[#057C8B] rounded-xl flex items-center justify-center mb-10">
-        <i class="fas fa-plus text-white text-xl"></i>
-      </div>
-      <h3 class="text-xl font-semibold text-gray-900 mb-2">Reliable expertise</h3>
-      <p class="text-gray-600 leading-relaxed">
-        Work with qualified specialists who understand your healthcare
-      </p>
-    </div>
-
-    <!-- card3 -->
-    <div class="card3 bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition duration-300 lg:row-start-2 lg:col-start-2">
-      <div class="w-12 h-12 bg-[#057C8B] rounded-xl flex items-center justify-center mb-10">
-        <i class="fas fa-heartbeat text-white text-xl"></i>
-      </div>
-      <h3 class="text-xl font-semibold text-gray-900 mb-2">Seamless support</h3>
-      <p class="text-gray-600 leading-relaxed">
-        First visit to follow-up care, we make every step smooth and stress-free
-      </p>
-    </div>
-
-    <!-- Photo -->
+    <!-- Carte image à droite -->
     <div class="Photo row-span-2 hover:cursor-pointer bg-[#057C8B] rounded-3xl text-white flex flex-col justify-between lg:row-span-2 lg:col-start-3 group">
-      <!-- Arrow -->
+      <!-- Flèche -->
       <div class="flex justify-start p-6">
         <div class="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center shadow">
           <i class="fas fa-arrow-right text-white text-sm"></i>
@@ -67,14 +37,16 @@
 
       <!-- Texte -->
       <div class="space-y-4 px-6">
-        <h2 class="text-2xl font-bold leading-tight">Ready for better care?</h2>
+        <h2 class="text-2xl font-bold leading-tight">
+          {{ 'benefits.cta.title'|trans({}, 'benefits') }}
+        </h2>
         <p class="text-teal-100 text-base">
-          Our commitment to innovation drives better outcomes for every patient
+          {{ 'benefits.cta.description'|trans({}, 'benefits') }}
         </p>
       </div>
 
-      <!-- Image (seulement elle scale au hover de .group) -->
-      <div class="flex justify-center mt-6 overflow-hidden ">
+      <!-- Image -->
+      <div class="flex justify-center mt-6 overflow-hidden">
         <img
           src="/docteur.png"
           alt="Doctor consultation"
@@ -84,7 +56,6 @@
         />
       </div>
     </div>
-
 
   </div>
 </div>

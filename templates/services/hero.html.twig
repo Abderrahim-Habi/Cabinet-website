@@ -1,0 +1,49 @@
+<div class="min-h-screen">
+<div class="flex items-center justify-center px-6 py-16">
+  <div class="max-w-4xl mx-auto text-center space-y-8">
+    <!-- Services Label -->
+    <span class="inline-block text-gray-600 px-4 py-2 rounded-full text-sm font-medium mb-8">
+      Services
+    </span>
+    <!-- Main Heading -->
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+      Your health, our mission
+    </h1>
+
+    <!-- Subheading -->
+    <p class="text-gray-600 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
+      Explore our trusted healthcare services designed to support your health at every step. From quick
+      consultations
+    </p>
+
+    <!-- Buttons -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+      <button class="bg-[#057C8B] hover:bg-teal-700 text-white px-6 py-3 rounded-full font-medium flex items-center justify-center">
+        Get in touch
+        <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+        </svg>
+      </button>
+
+      <button class="text-gray-900 hover:text-gray-700 font-medium flex items-center justify-center">
+        View doctors
+        <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+        </svg>
+      </button>
+    </div> 
+  </div>
+</div>
+{# Hero Image Section #}
+  <div class="px-6 pb-16">
+    <div class="max-w-6xl mx-auto">
+      <div class="relative h-96 md:h-[500px] lg:h-[700px] overflow-hidden rounded-3xl border-8 border-[#057C8B]">
+        <img
+          src="{{ asset('/services/hero.png') }}"
+          alt="Woman having a telehealth consultation"
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+  </div>
+</div>

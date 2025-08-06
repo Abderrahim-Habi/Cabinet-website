@@ -2,6 +2,7 @@
 namespace App\Controller;
 
 use App\Services\Service;
+use App\Services\ServiceProvider;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -12,53 +13,26 @@ class TestController extends AbstractController{
     #[Route('/home', name: 'app_home', methods: ['GET'])]
     public function home(): Response
     {
-        $testimonials = [
-            [
-                'name' => "Alice Dupont",
-                'text' => "Un service exceptionnel, j'ai été très bien accueillie et soignée.",
-                'rating' => 5
-            ],
-            [
-                'name' => "Jean Martin",
-                'text' => "Le Dr. Elmehraoui est très compétent et à l'écoute. Je recommande vivement.",
-                'rating' => 4
-            ],
-            [
-                'name' => "Sophie Bernard",
-                'text' => "Une expérience très positive, le personnel est très professionnel.",
-                'rating' => 5
-            ],
-            [
-                'name' => "Marc Lefevre",
-                'text' => "J'ai apprécié la clarté des explications et le suivi personnalisé.",
-                'rating' => 4
-            ]
-        ];
-        return $this->render('home.html.twig',[
-            'testimonials' => $testimonials,
-            'current_index' => 0,
+        return $this->render('home.html.twig');
+    }
+    #[Route('/services/{slug}', name: 'app_services_details', methods: ['GET'])]
+    public function services(string $slug,ServiceProvider $service): Response
+    {
+        if (!array_key_exists($slug, $service->getServices())) {
+        throw $this->createNotFoundException('Service not found.');
+        }
+        $services = $service->getServices();
+        $images = $service->getImages();
+        return $this->render('services/details/detail.html.twig', [
+            'services' => $services[$slug],
+            'images' => $images[$slug],
         ]);
-    }
-    #[Route('/about', name: 'app_about', methods: ['GET'])]
-    public function about(): Response
-    {
-        return $this->render('about.html.twig');
-    }
-    #[Route('/contact', name: 'app_contact', methods: ['GET'])]
-    public function contact(): Response
-    {
-        return $this->render('contact.html.twig');
     }
     #[Route('/services', name: 'app_services', methods: ['GET'])]
-    public function services(Service $service): Response
+    public function service(): Response
     {
-        return $this->render('services.html.twig', [
-            'services' => $service->getServices(),
-            'activeService' => 1,
-        ]);
+        return $this->render('service.html.twig');
     }
-
-
 
 }
 

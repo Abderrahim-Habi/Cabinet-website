@@ -1,0 +1,75 @@
+<div class="flex items-center justify-center px-6 py-16">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-16">
+    <span class="inline-block text-gray-600 px-4 py-2 rounded-full text-sm font-medium mb-8">
+      Features
+    </span>
+      <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+        What makes our care stand<br>out from the rest
+      </h2>
+    </div>
+
+    {# Features config #}
+    {% set features = [
+      {
+        "image": "/logo_cabinet.png",
+        "title": "100% satisfaction rate",
+        "alt": "Two healthcare professionals"
+      },
+      {
+        "image": "/logo_cabinet.png",
+        "title": "Modern tools",
+        "alt": "Modern medical tools"
+      },
+      {
+        "image": "/logo_cabinet.png",
+        "title": "Highly expert doctors",
+        "alt": "Expert doctor portrait"
+      },
+      {
+        "image": "/logo_cabinet.png",
+        "title": "Personalized treatment",
+        "alt": "Doctor with patient"
+      },
+      {
+        "image": "/logo_cabinet.png",
+        "title": "Super support",
+        "alt": "Support team available"
+      }
+    ] %}
+
+    {# Grid 1 - 3 items #}
+    <div class="flex flex-wrap justify-center gap-8">
+      {% for feature in features|slice(0, 3) %}
+        <div class="flex items-center space-x-4 bg-[#057C8B] p-4 pr-6 rounded-full ">
+          <div class="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 border-2 border-gray-100">
+            <img src="{{ asset(feature.image) }}"
+                alt="{{ feature.alt }}"
+                class="w-full h-full object-cover"
+                width="64"
+                height="64"
+                loading="lazy">
+          </div>
+          <h3 class="text-md font-semibold text-white">{{ feature.title }}</h3>
+        </div>
+      {% endfor %}
+    </div>
+
+    {# Grid 2 - 2 items #}
+    <div class="flex flex-wrap justify-center gap-8 mt-12">
+      {% for feature in features|slice(3, 2) %}
+        <div class="flex items-center space-x-4 bg-[#057C8B] p-4 pr-6 rounded-full">
+          <div class="w-17 h-17 rounded-full overflow-hidden flex-shrink-0 border-2 border-gray-100">
+            <img src="{{ asset(feature.image) }}"
+                alt="{{ feature.alt }}"
+                class="w-full h-full object-cover"
+                width="64"
+                height="64"
+                loading="lazy">
+          </div>
+          <h3 class="text-md font-semibold text-white">{{ feature.title }}</h3>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

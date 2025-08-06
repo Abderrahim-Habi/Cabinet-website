@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Services{% endblock %}
+
+{% block body %}
+    {{ include('services/details/hero.html.twig', {images: images}) }}
+    {{ include('services/details/content.html.twig', {services: services}) }}
+    {{ include('home_components/patient-review.html.twig') }}
+    {{ include('home_components/faq.html.twig') }}
+{% endblock %}

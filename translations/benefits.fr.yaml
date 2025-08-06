@@ -1,0 +1,31 @@
+benefits:
+  title: "Avantages"
+  heading: "Développez-vous avec un soutien médical<br />fondé sur la confiance et les soins"
+
+  card_1:
+    class: "lg:row-start-1 lg:col-start-1"
+    icon: "fas fa-heart"
+    title: "Support & soins"
+    description: "Des services de santé personnalisés délivrés avec empathie et dévouement"
+
+  card_2:
+    class: "lg:row-start-1 lg:col-start-2"
+    icon: "fas fa-dna"
+    title: "Innovation de pointe"
+    description: "Des traitements avancés soutenus par la technologie moderne et des experts"
+
+  card_3:
+    class: "lg:row-start-2 lg:col-start-1"
+    icon: "fas fa-plus"
+    title: "Expertise fiable"
+    description: "Travaillez avec des spécialistes qualifiés qui comprennent vos besoins de santé"
+
+  card_4:
+    class: "lg:row-start-2 lg:col-start-2"
+    icon: "fas fa-heartbeat"
+    title: "Support sans faille"
+    description: "De la première visite au suivi, chaque étape est fluide et sans stress"
+
+  cta:
+    title: "Prêt pour de meilleurs soins ?"
+    description: "Notre engagement envers l'innovation favorise de meilleurs résultats pour chaque patient"

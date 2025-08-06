@@ -30,28 +30,28 @@
                 <i class="fas fa-star text-orange-400 text-sm"></i>
               {% endfor %}
             </div>
-            <p class="text-sm text-gray-600">Based on 20K+ Reviews</p>
+            <p class="text-sm text-gray-600">{{ 'Based on 20K+ Reviews'|trans({}, 'hero') }}</p>
           </div>
         </div>
 
         <!-- Main Heading -->
         <div class="space-y-4">
           <h1 class="text-4xl lg:text-5xl font-bold text-black leading-tight">
-            Search any doctors &<br />
-            plan your next visit
+            {{ 'Search any doctors &'|trans({}, 'hero') }}<br />
+            {{ 'plan your next visit'|trans({}, 'hero') }}
           </h1>
           <p class="text-gray-600 text-lg max-w-md">
-            Experience leading healthcare services with expert treatments tailored to your work needs
+            {{ 'Experience leading healthcare services with expert treatments tailored to your work needs'|trans({}, 'hero') }}
           </p>
         </div>
 
         <!-- Action Buttons -->
         <div class="flex items-center gap-4">
           <a href="#" class="bg-[#057C8B] hover:bg-[#5ea5ae] hover:cursor-pointer transition-all duration-300 ease-in-out transform hover:scale-105 text-white px-8 py-3 rounded-full font-semibold flex items-center gap-2 shadow-[0_4px_20px_rgba(5,124,139,0.4)]">
-            Contact us <i class="fas fa-arrow-right ml-2 text-sm"></i>
+            {{ 'Contact us'|trans({}, 'hero') }} <i class="fas fa-arrow-right ml-2 text-sm"></i>
           </a>
           <a href="#" class="border border-gray-300 text-gray-700 px-6 py-3 rounded-full hover:bg-gray-50 bg-transparent flex items-center">
-            What we do <i class="fas fa-arrow-right ml-2 text-sm"></i>
+            {{ 'What we do'|trans({}, 'hero') }} <i class="fas fa-arrow-right ml-2 text-sm"></i>
           </a>
         </div>
 
@@ -62,8 +62,8 @@
               <i class="fas fa-users text-gray-600"></i>
             </div>
             <div>
-              <p class="font-semibold text-black">Support</p>
-              <p class="text-sm text-gray-600">24/7 care access</p>
+              <p class="font-semibold text-black">{{ 'Support'|trans({}, 'hero') }}</p>
+              <p class="text-sm text-gray-600">{{ '24/7 care access'|trans({}, 'hero') }}</p>
             </div>
           </div>
           <div class="flex items-center gap-3">
@@ -71,29 +71,29 @@
               <i class="fas fa-award text-gray-600"></i>
             </div>
             <div>
-              <p class="font-semibold text-black">Rating</p>
-              <p class="text-sm text-gray-600">Rated 5 stars by users</p>
+              <p class="font-semibold text-black">{{ 'Rating'|trans({}, 'hero') }}</p>
+              <p class="text-sm text-gray-600">{{ 'Rated 5 stars by users'|trans({}, 'hero') }}</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Right Content - Doctor Image -->
+      <!-- Right Content -->
       <div class="relative">
         <div class="relative bg-slate-500 rounded-3xl overflow-hidden aspect-[3/4] max-w-md mx-auto hover:scale-105 transition-transform duration-300">
           <img src="/glandes.jpeg" alt="Doctor James Carter" class="object-cover w-full h-full" />
           <div class="absolute bottom-6 left-6 text-white">
-            <p class="text-sm opacity-90">Neurologist</p>
+            <p class="text-sm opacity-90">{{ 'Neurologist'|trans({}, 'hero') }}</p>
             <p class="text-xl font-semibold">James Carter</p>
           </div>
-          <div class="absolute bottom-6 right-6 ">
+          <div class="absolute bottom-6 right-6">
             <a href="#" class="bg-teal-600 hover:bg-teal-700 text-white rounded-full w-10 h-10 flex items-center justify-center">
-            <i class="fas fa-arrow-right" style="transform: rotate(315deg); translate"></i>
+              <i class="fas fa-arrow-right" style="transform: rotate(315deg);"></i>
             </a>
           </div>
-
         </div>
       </div>
+
     </div>
   </main>
 </section>

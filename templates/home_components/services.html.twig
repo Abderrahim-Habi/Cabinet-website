@@ -1,36 +1,42 @@
+{% set currentPath = app.request.pathinfo %}
+{% set locale = app.request.locale %}
+
 <div class="max-w-7xl mx-auto px-4 py-16">
   <!-- Header Section -->
   <div class="text-center mb-12">
-    <span class="inline-block text-gray-600 px-4 py-2 rounded-full text-sm font-medium mb-8">
-      Services
-    </span>
-
+    {% if not (currentPath starts with '/' ~ locale ~ '/services') %}
+      {{ include('home_components/section_name.html.twig', { sectionName: 'Services' }) }}
+    {% endif %}
     <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Expert care made simple</h2>
 
     <p class="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">
       We offer a wide range of expert-led healthcare services built to support your well-being
     </p>
 
-    <button class="inline-flex items-center gap-2 text-gray-900 font-medium hover:text-gray-700 transition-colors">
-      View all services
-      <i class="fas fa-arrow-right text-sm"></i>
-    </button>
+    
+    {% if not (currentPath starts with '/' ~ locale ~ '/services') %}
+      <a href="{{ path('app_services', { '_locale': app.request.locale }) }}"
+        class="inline-flex items-center gap-2 text-gray-900 font-medium hover:text-gray-700 transition-colors">
+        View all services
+        <i class="fas fa-arrow-right text-sm"></i>
+      </a>
+    {% endif %}
   </div>
 
   <!-- Services Grid -->
   <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
     {% for service in [
-      { name: "General care", image: "/services/general-care.png", href: "/services/general-care" },
-      { name: "Cardiology", image: "/services/cardio.png", href: "/services/cardiology" },
-      { name: "Orthopedics", image: "/services/orthopedics.png", href: "/services/orthopedics" },
-      { name: "Gastroenterology", image: "/services/gastro.png", href: "/services/gastroenterology" },
-      { name: "Neurology", image: "/services/neurology.png", href: "/services/neurology" },
-      { name: "Pediatrics", image: "/services/pediatrics.png", href: "/services/pediatrics" }
+      { name: "General care", slug: "general-care", image: "/services/general-care.png" },
+      { name: "Cardiology", slug: "cardiology", image: "/services/cardio.png" },
+      { name: "Orthopedics", slug: "orthopedics", image: "/services/orthopedics.png" },
+      { name: "Gastroenterology", slug: "gastroenterology", image: "/services/gastro.png" },
+      { name: "Neurology", slug: "neurology", image: "/services/neurology.png" },
+      { name: "Pediatrics", slug: "pediatrics", image: "/services/pediatrics.png" }
     ] %}
-      <div class="group relative h-130 rounded-2xl overflow-hidden cursor-pointer transition-transform hover:scale-105">
+      <a href="{{ path('app_services_details', { slug: service.slug }) }}" class="group block relative h-130 rounded-2xl overflow-hidden cursor-pointer transition-transform hover:scale-105">
         <!-- Background Image -->
         <img
-          src="{{ service.image ?: '/placeholder.svg' }}"
+          src="{{ asset(service.image ?: '/placeholder.svg') }}"
           alt="{{ service.name }}"
           class="absolute w-full h-full object-cover transition-transform group-hover:scale-110"
         />
@@ -47,7 +53,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </a>
     {% endfor %}
   </div>
 </div>

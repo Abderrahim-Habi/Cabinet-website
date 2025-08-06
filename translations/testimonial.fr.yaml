@@ -1,0 +1,59 @@
+testimonials:
+  title: Témoignages
+  heading: >
+    Ce que disent nos patients sur<br />leur expérience de soins
+  description: Des récits authentiques et des avis sincères de ceux que nous avons accompagnés
+
+testimonial_1:
+  text: Chaque étape a été prise en charge avec soin, empathie et accompagnement — ils ont vraiment pris le temps d'expliquer tout clairement.
+  name: Emily Carter
+  specialty: Cardiologie
+  rating: 5
+
+testimonial_2:
+  text: Les médecins étaient chaleureux, professionnels et m’ont mis à l’aise à chaque étape.
+  name: Noah Reed
+  specialty: Neurologie
+  rating: 4
+
+testimonial_3:
+  text: La prise de rendez-vous a été rapide, fluide et sans stress.
+  name: Ethan Brooks
+  specialty: Dermatologie
+  rating: 5
+
+testimonial_4:
+  text: Le cadre propre et le personnel compétent m’ont inspiré une grande confiance.
+  name: James Walker
+  specialty: Orthopédie
+  rating: 4
+
+testimonial_5:
+  text: L’accueil et la procédure étaient simples et bien accompagnés.
+  name: Sophia Mitchell
+  specialty: Pédiatrie
+  rating: 3
+
+testimonial_6:
+  text: Le processus a été rapide et agréable, avec un personnel bienveillant.
+  name: Ava Collins
+  specialty: Gastroentérologie
+  rating: 5
+
+testimonial_7:
+  text: J’ai été soutenue autant moralement que médicalement durant mon traitement.
+  name: Olivia Bennett
+  specialty: Soins Généraux
+  rating: 4
+
+testimonial_8:
+  text: Les médecins m'ont mis totalement en confiance pendant ma thérapie.
+  name: Liam Hayes
+  specialty: Neurologie
+  rating: 5
+
+testimonial_9:
+  text: Les explications étaient claires, ce qui m’a beaucoup rassuré.
+  name: Grace Foster
+  specialty: Santé Mentale
+  rating: 4
