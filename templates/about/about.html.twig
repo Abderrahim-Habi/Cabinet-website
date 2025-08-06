@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos - {{ parent() }}{% endblock %}
+
+{% block body %}
+    {% include 'about/sections/sections1.html.twig' %}
+    {% include 'about/sections/sections2.html.twig' %}
+    {% include 'about/sections/sections3.html.twig' %}
+    {% include 'about/sections/sections4.html.twig' %} 
+{% endblock %}
