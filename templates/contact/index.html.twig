@@ -1,0 +1,153 @@
+{% block stylesheets %}
+    <style>
+        .phone-input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: 1px solid #9D9D9D;
+        }
+        .contact-section {
+            background: #f5f1eb;
+            padding: 60px 0;
+        }
+        .contact-section h1 {
+            text-align: center;
+            margin-bottom: 32px;
+            font-size: 2.1rem;
+            font-weight: bold;
+            color: #007090;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #D45C4E;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .contact-container {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .contact-info, .contact-form {
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            max-width: 400px;
+            width: 100%;
+        }
+        .contact-info h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #007090;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .contact-info h3 {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #D45C4E;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        .contact-form h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #007090;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .contact-form input, 
+        .contact-form textarea {
+            width: 100%;
+            margin-bottom: 12px;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #9D9D9D;
+        }
+        .contact-form button {
+            width: 100%;
+            padding: 10px;
+            background: #D45C4E;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .contact-form button:hover {
+            background: #b34c3e;
+        }
+        .alert-success { 
+            color: #007090;
+            background: #e0f2f8;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .alert-error { 
+            color: #D45C4E;
+            background: #fdecea;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .contact-details p {
+            color: #686868;
+            margin-bottom: 10px;
+        }
+        .contact-details span {
+            margin-right: 8px;
+            color: #007090;
+        }
+    </style>
+{% endblock %}
+
+<section class="contact-section">
+    <div style="text-align: center;">
+        <h1>Contactez-nous</h1>
+    </div>
+    
+    <div class="contact-container">
+        <!-- Colonne Informations -->
+        <div class="contact-info">
+            <h2>Informations de contact</h2>
+            <div class="contact-details">
+                <p><span>📍</span> 4ème étage appt N°14, et lieutenant Belhoucine, Résidence Saïdi, Angle Rue Jakarta, Oujda 60000</p>
+                <p><span>☎️</span> +212 5 36 69 60 48</p>
+                <p><span>📲</span> +212 6 60 68 32 66</p>
+                <p style="display: inline-flex; align-items: center; margin: 0; gap: 8px;"><img src="/images/mail_logo.png" width="16" height="16" style="width: 20px; object-fit: contain;"> contact@example.com</p>
+
+                <h3>Horaires d'ouverture</h3>
+                <p><strong style="color: #000000;">Lundi - Vendredi :</strong> 09h00 - 15h00</p>
+                <p><strong style="color: #000000;">Samedi :</strong> 09h00 - 14h00</p>
+                <p><strong style="color: #000000;">Dimanche :</strong> Fermé</p>
+            </div>
+        </div>
+        
+        <!-- Colonne Formulaire -->
+        <div class="contact-form">
+            <h2>Envoyez-nous un message</h2>
+            
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+            
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-error">{{ message }}</div>
+            {% endfor %}
+            
+            <form method="post">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('contact-form') }}">
+                <input type="text" name="nom" placeholder="Votre nom" required>
+                <input type="tel" name="telephone" placeholder="Votre téléphone (ex: 0612345678)" pattern="[0-9]{10}" title="10 chiffres sans espaces (ex: 0612345678)" required class="phone-input">
+                <input type="email" name="email" placeholder="Votre email" required>
+                <textarea name="message" placeholder="Votre message" rows="5" required></textarea>
+                <button type="submit">Envoyer</button>
+            </form>
+        </div>
+    </div>
+</section>

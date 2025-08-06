@@ -27,7 +27,7 @@
       </nav>
 
       <!-- Contact Button - Desktop -->
-      <a href="#" class="hidden md:flex bg-[#057C8B] hover:bg-[#5ea5ae] text-white px-6 py-2 rounded-full items-center transition-all duration-300 ease-in-out transform hover:scale-105 group">
+      <a href="{{path('app_contact', {'_locale': app.request.locale})}}" class="hidden md:flex bg-[#057C8B] hover:bg-[#5ea5ae] text-white px-6 py-2 rounded-full items-center transition-all duration-300 ease-in-out transform hover:scale-105 group">
         {{ 'Contact us' | trans({}, 'navbar') }}
         <i class="fas fa-arrow-right ml-2 text-sm transition-transform duration-300 group-hover:translate-x-1"></i>
       </a>
