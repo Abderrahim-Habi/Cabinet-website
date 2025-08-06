@@ -1,0 +1,74 @@
+<section class="w-full py-12 md:py-24 lg:py-5 bg-[#f7f3f0]">
+  <div  class="container px-4 md:px-6 mx-auto">
+    {# Top Section: Statistical Callouts #}
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 mb-16 md:mb-24">
+      <div class="flex flex-col items-start gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6 text-gray-500">
+          <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+        </svg>
+        <h2 class="text-4xl font-bold tracking-tight">300K+</h2>
+        <p class="text-gray-500">Patients treated w/ care</p>
+      </div>
+      <div class="flex flex-col items-start gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6 text-gray-500">
+          <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+        </svg>
+        <h2 class="text-4xl font-bold tracking-tight">97%+</h2>
+        <p class="text-gray-500">Positive recovery</p>
+      </div>
+      <div class="flex flex-col items-start gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6 text-gray-500">
+          <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+        </svg>
+        <h2 class="text-4xl font-bold tracking-tight">330+</h2>
+        <p class="text-gray-500">Certified professionals</p>
+      </div>
+      <div class="flex flex-col items-start gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6 text-gray-500">
+          <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+        </svg>
+        <h2 class="text-4xl font-bold tracking-tight">24/7</h2>
+        <p class="text-gray-500">Active support</p>
+      </div>
+    </div>
+
+    {# Bottom Section: Images and Text #}
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+      {# Left Column: Images #}
+      <div class="flex flex-col sm:flex-row gap-4">
+        <img 
+          src="{{ asset('images/section1/image2.jpeg') }}" 
+          alt="Doctor caring for elderly patient" 
+          class="rounded-xl object-cover w-full sm:w-1/2 aspect-[3/4]"
+        >
+        <img 
+          src="{{ asset('images/section1/image1.jpg') }}" 
+          alt="Medical professional on phone at desk" 
+          class="rounded-xl object-cover w-full sm:w-1/2 aspect-[3/4]"
+        >
+      </div>
+
+      {# Right Column: Text Content #}
+      <div class="space-y-6">
+        <span class="inline-block rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-600">
+          Who we are
+        </span>
+        <h2 class="text-4xl md:text-5xl font-bold leading-tight tracking-tight">
+          Grow with expert healthcare built on care & clarity
+        </h2>
+        <p class="text-lg text-gray-600">
+          Our team of licensed medical professionals is dedicated to supporting individuals through every stage of care
+        </p>
+        <a 
+          href="#services" 
+          class="inline-flex items-center gap-2 text-[#208D8E] font-medium hover:underline"
+        >
+          View our services
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+            <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

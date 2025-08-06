@@ -1,0 +1,90 @@
+{# templates/partials/navbar.html.twig #}
+<header class="sticky top-0 bg-[#f5f1eb] z-50" x-data="{ isMobileMenuOpen: false }">
+  <div class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto">
+    <!-- Logo -->
+    <div class="flex items-center">
+      <div class="w-6 h-6 rounded-sm flex items-center justify-center">
+        <span class="text-black text-xl font-bold">+</span>
+      </div>
+      <span class="text-xl font-semibold text-black ml-1">Cureva</span>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <div class="flex items-center">
+      <nav class="hidden md:flex items-center py-2 gap-8 mr-8">
+        {% for link in [
+          { name: "About", href: "#about" },
+          { name: "Services", href: "#services" },
+          { name: "Doctors", href: "#doctors" },
+          { name: "Blog", href: "#blog" }
+        ] %}
+          <a href="{{ link.href }}" class="text-gray-700 hover:text-black transition-colors">
+            {{ link.name | trans({}, 'navbar') }}
+          </a>
+        {% endfor %}
+      </nav>
+
+      <!-- Contact Button - Desktop -->
+      <a href="#contact" class="hidden md:flex bg-[#057C8B] hover:bg-[#5ea5ae] text-white px-6 py-2 rounded-full items-center transition-all duration-300 ease-in-out transform hover:scale-105 group">
+        {{ 'Contact us' | trans({}, 'navbar') }}
+        <i class="fas fa-arrow-right ml-2 text-sm transition-transform duration-300 group-hover:translate-x-1"></i>
+      </a>
+
+      <!-- Lang Switcher Desktop -->
+      <div class="hidden md:flex items-center gap-2 ml-4">
+        <a href="#" class="w-6 h-6 rounded-full overflow-hidden hover:scale-105 transition-transform" title="FR">
+          <img src="/fr_flag.png" alt="FR flag" class="w-full h-full object-cover" />
+        </a>
+        <span class="text-gray-400">|</span>
+        <a href="#" class="w-6 h-6 rounded-full overflow-hidden hover:scale-105 transition-transform" title="EN">
+          <img src="/en_flag.png" alt="EN flag" class="w-full h-full object-cover" />
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button @click="isMobileMenuOpen = !isMobileMenuOpen"
+        class="md:hidden w-10 h-10 bg-[#057C8B] rounded-full flex items-center justify-center text-white"
+        aria-label="Toggle mobile menu">
+        <i x-show="!isMobileMenuOpen" class="fas fa-bars text-sm"></i>
+        <i x-show="isMobileMenuOpen" class="fas fa-times text-sm"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div x-show="isMobileMenuOpen" x-transition class="md:hidden bg-[#f5f1eb] border-t border-gray-200">
+    <nav class="px-6 py-4 space-y-4">
+      {% for link in [
+        { name: "About", href: "#about" },
+        { name: "Services", href: "#services" },
+        { name: "Doctors", href: "#doctors" },
+        { name: "Blog", href: "#blog" }
+      ] %}
+        <a href="{{ link.href }}" class="block text-gray-700 hover:text-black transition-colors py-2"
+          @click="isMobileMenuOpen = false">
+          {{ link.name | trans({}, 'navbar') }}
+        </a>
+      {% endfor %}
+
+      <!-- Language Switcher Mobile -->
+      <div class="pt-2 flex gap-4">
+        <a href="#" class="flex items-center gap-2 text-sm text-gray-600 hover:text-black" title="FR">
+          <img src="/fr_flag.png" alt="FR flag" class="w-5 h-5 object-cover rounded-full" />
+          FR
+        </a>
+        <a href="#" class="flex items-center gap-2 text-sm text-gray-600 hover:text-black" title="EN">
+          <img src="/en_flag.png" alt="EN flag" class="w-5 h-5 object-cover rounded-full" />
+          EN
+        </a>
+      </div>
+
+      <!-- Contact Button - Mobile -->
+      <div class="pt-4">
+        <a href="#contact" class="w-full bg-[#057C8B] hover:bg-[#5ea5ae] text-white px-6 py-2 rounded-full flex items-center justify-center transition-all duration-300 ease-in-out group">
+          {{ 'Contact us' | trans({}, 'navbar') }}
+          <i class="fas fa-arrow-right ml-2 text-sm transition-transform duration-300 group-hover:translate-x-1"></i>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>

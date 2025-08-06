@@ -1,0 +1,5 @@
+/* Importez les sections About */
+@import './about/section1.css';
+@import './about/section2.css';
+@import './about/section3.css';
+@import './about/section4.css';

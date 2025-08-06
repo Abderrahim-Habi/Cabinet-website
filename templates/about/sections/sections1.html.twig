@@ -1,0 +1,40 @@
+<section class="relative flex flex-col items-center justify-center min-h-screen bg-[#f7f3f0] py-12 px-4 md:px-6 overflow-hidden">
+  <div class="text-center max-w-3xl space-y-4 z-10" >
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900">
+      Building a healthier future through expert care
+    </h1>
+    <p class="text-lg md:text-xl text-gray-600">Experience top-tier healthcare & treatment</p>
+    <a href="#contact" class="inline-flex items-center gap-2 bg-[#208D8E] hover:bg-[#1a7a7b] text-white px-6 py-3 rounded-full text-lg font-medium shadow-lg transition-colors duration-300">
+      Contact Us <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="relative w-full max-w-6xl mt-16 md:mt-24 lg:mt-32 flex justify-center items-center h-[350px] md:h-[450px] lg:h-[550px]">
+    {# Left Image #}
+    <div class="absolute w-[250px] h-[250px] md:w-[350px] md:h-[350px] lg:w-[450px] lg:h-[450px] -rotate-6 left-1/2 -translate-x-[calc(50%+150px)] bg-white rounded-3xl shadow-xl flex items-center justify-center overflow-hidden z-0">
+      <img 
+        src="{{ asset('images/section1/image1.jpg') }}" 
+        alt="Surgeons in an operating room" 
+        class="object-cover w-full h-full"
+      />
+    </div>
+
+    {# Center Image #}
+    <div class="absolute w-[250px] h-[250px] md:w-[350px] md:h-[350px] lg:w-[450px] lg:h-[450px] rotate-0 left-1/2 -translate-x-1/2 bg-white rounded-3xl shadow-xl flex items-center justify-center overflow-hidden z-10">
+      <img 
+        src="{{ asset('images/section1/image1.jpg') }}" 
+        alt="Two doctors shaking hands" 
+        class="object-cover w-full h-full"
+      />
+    </div>
+
+    {# Right Image #}
+    <div class="absolute w-[250px] h-[250px] md:w-[350px] md:h-[350px] lg:w-[450px] lg:h-[450px] rotate-6 left-1/2 -translate-x-[calc(50%-150px)] bg-white rounded-3xl shadow-xl flex items-center justify-center overflow-hidden z-0">
+      <img 
+        src="{{ asset('images/section1/image2.jpeg') }}" 
+        alt="Male nurse working with medical equipment" 
+        class="object-cover w-full h-full"
+      />
+    </div>
+  </div>
+</section>
