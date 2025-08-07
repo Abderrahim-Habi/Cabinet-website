@@ -15,10 +15,9 @@
     <div class="flex items-center">
       <nav class="hidden md:flex items-center py-2 gap-8 mr-8">
         {% for link in [
+          { name: "Home", href: path('app_home', {'_locale': app.request.locale}) },
           { name: "About", href: path('app_about', {'_locale': app.request.locale}) },
           { name: "Services", href: path('app_services', {'_locale': app.request.locale}) },
-          { name: "Doctors", href: path('app_home', {'_locale': app.request.locale}) },
-          { name: "Blog", href: path('app_home', {'_locale': app.request.locale}) }
         ] %}
           <a href="{{ link.href }}" class="text-gray-700 hover:text-black transition-colors">
             {{ link.name | trans({}, 'navbar') }}

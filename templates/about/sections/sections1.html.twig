@@ -5,7 +5,7 @@
       Building a healthier future through expert care
     </h1>
     <p class="text-lg md:text-xl text-gray-600">Experience top-tier healthcare & treatment</p>
-    <a href="#contact" class="inline-flex items-center gap-2 bg-[#208D8E] hover:bg-[#1a7a7b] text-white px-6 py-3 rounded-full text-lg font-medium shadow-lg transition-colors duration-300">
+    <a href="#contact" class="inline-flex items-center gap-2 bg-[#057C8B] hover:bg-[#1a7a7b] text-white px-6 py-3 rounded-full text-lg font-medium shadow-lg transition-colors duration-300">
       Contact Us <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </a>
   </div>
@@ -16,22 +16,22 @@
   <div class="carousel-container relative max-w-6xl w-full h-full flex items-center justify-center">
     <div class="carousel-track relative w-full h-full flex items-center justify-center">
       <div class="card" data-index="0">
-        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=3687&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Team Member 1">
+        <img src="{{asset("/services/general-care.png")}}" alt="Team Member 1">
       </div>
       <div class="card" data-index="1">
-        <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=3870&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Team Member 2">
+        <img src="{{asset("/services/gastro.png")}}" alt="Team Member 2">
       </div>
       <div class="card" data-index="2">
-        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cHJvZmVzc2lvbmFsJTIwcGVvcGxlfGVufDB8fDB8fHww" alt="Team Member 3">
+        <img src="{{asset("/services/pediatrics.png")}}" alt="Team Member 3">
       </div>
       <div class="card" data-index="3">
-        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8cHJvZmVzc2lvbmFsJTIwcGVvcGxlfGVufDB8fDB8fHww" alt="Team Member 4">
+        <img src="{{asset("/services/neurology.png")}}" alt="Team Member 4">
       </div>
       <div class="card" data-index="4">
-        <img src="https://images.unsplash.com/photo-1655249481446-25d575f1c054?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjh8fHByb2Zlc3Npb25hbCUyMHBlb3BsZXxlbnwwfHwwfHx8MA%3D%3D" alt="Team Member 5">
+        <img src="{{asset("/services/orthopedics.png")}}" alt="Team Member 5">
       </div>
       <div class="card" data-index="5">
-        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=3687&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Team Member 6">
+        <img src="{{asset("/services/cardio.png")}}" alt="Team Member 6">
       </div>
     </div>
   </div>
@@ -42,7 +42,6 @@
   <!-- Info membre -->
   <div class="member-info text-center mt-10 transition-all duration-500">
     <h2 class="member-name text-[#082a7b] text-4xl font-bold mb-2 relative">David Kim</h2>
-    <p class="member-role text-[#848696] text-xl opacity-80 uppercase tracking-wider">Founder</p>
   </div>
 
   <!-- Points indicateurs -->
@@ -236,9 +235,7 @@
     font-size: 2rem;
   }
 
-  .member-role {
-    font-size: 1.2rem;
-  }
+  
 
   .member-name::before,
   .member-name::after {
@@ -257,18 +254,17 @@
 
 <script>
 const teamMembers = [
-  { name: "Emily Kim", role: "Founder" },
-  { name: "Michael Steward", role: "Creative Director" },
-  { name: "Emma Rodriguez", role: "Lead Developer" },
-  { name: "Julia Gimmel", role: "UX Designer" },
-  { name: "Lisa Anderson", role: "Marketing Manager" },
-  { name: "James Wilson", role: "Product Manager" }
+  { name: "General Care", role: "Founder" },
+  { name: "Gastroenterology", role: "Creative Director" },
+  { name: "Pediatrics", role: "Lead Developer" },
+  { name: "Neurology", role: "UX Designer" },
+  { name: "Orthopedics", role: "Marketing Manager" },
+  { name: "Cardiology", role: "Product Manager" }
 ];
 
 const cards = document.querySelectorAll(".card");
 const dots = document.querySelectorAll(".dot");
 const memberName = document.querySelector(".member-name");
-const memberRole = document.querySelector(".member-role");
 const leftArrow = document.querySelector(".nav-arrow.left");
 const rightArrow = document.querySelector(".nav-arrow.right");
 let currentIndex = 0;
@@ -312,13 +308,10 @@ function updateCarousel(newIndex) {
   });
 
   memberName.style.opacity = "0";
-  memberRole.style.opacity = "0";
 
   setTimeout(() => {
     memberName.textContent = teamMembers[currentIndex].name;
-    memberRole.textContent = teamMembers[currentIndex].role;
     memberName.style.opacity = "1";
-    memberRole.style.opacity = "1";
   }, 300);
 
   setTimeout(() => {

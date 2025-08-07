@@ -5,16 +5,46 @@
 {% block body %}
     {{ include('home_components/herosection.html.twig') }}
     {{ include('home_components/about.html.twig') }}
-    {{ include('home_components/patient-review.html.twig') }}
-    {{ include('home_components/benefits.html.twig')}}
-    {{ include('home_components/services.html.twig') }}
-    {{ include('home_components/vision.html.twig') }}
-    {{ include('home_components/features.html.twig') }}
-    {{ include('home_components/health-process.html.twig') }}
-    {# {{ include('home_components/blog.html.twig') }} #}
-    {{ include('home_components/faq.html.twig') }}
 
+    <section id="testimonials">
+        <h2 class="sr-only">Témoignages des patients</h2>
+        {{ include('home_components/patient-review.html.twig') }}
+    </section>
 
+    <section id="benefits">
+        <h2 class="sr-only">Avantages du cabinet</h2>
+        {{ include('home_components/benefits.html.twig') }}
+    </section>
+
+    <section id="services">
+        <h2 class="sr-only">Nos services</h2>
+        {{ include('home_components/services.html.twig') }}
+    </section>
+
+    <section id="vision">
+        <h2 class="sr-only">Notre vision</h2>
+        {{ include('home_components/vision.html.twig') }}
+    </section>
+
+    <section id="features">
+        <h2 class="sr-only">Fonctionnalités</h2>
+        {{ include('home_components/features.html.twig') }}
+    </section>
+
+    <section id="process">
+        <h2 class="sr-only">Processus de soins</h2>
+        {{ include('home_components/health-process.html.twig') }}
+    </section>
+
+    {# 
+    <section id="blog">
+        <h2 class="sr-only">Blog</h2>
+        {{ include('home_components/blog.html.twig') }}
+    </section> 
+    #}
+
+    <section id="faq">
+        <h2 class="sr-only">Foire aux questions</h2>
+        {{ include('home_components/faq.html.twig') }}
+    </section>
 {% endblock %}
-
-
